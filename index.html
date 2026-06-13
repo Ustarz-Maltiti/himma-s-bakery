@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Himma's Bakery — Freshly made doughnuts baked with love in Tamale. Order via WhatsApp." />
+    <title>Himma's Bakery 🍩</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        /* ===== CSS VARIABLES ===== */
+        :root {
+            --cream: #FDF3E7;
+            --brown: #8B5A2B;
+            --brown-dark: #6B3F1A;
+            --pink: #F4ACB7;
+            --gold: #F4D03F;
+            --white: #ffffff;
+            --text-dark: #2C1A0E;
+            --text-muted: #7A5C44;
+
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Poppins', sans-serif;
+
+            --radius: 16px;
+            --shadow: 0 4px 20px rgba(139, 90, 43, 0.12);
+            --transition: all 0.3s ease;
+        }
+
+        /* ===== RESET ===== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--cream);
+            color: var(--text-dark);
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* ===== NAVBAR ===== */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            padding: 14px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            color: var(--brown);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--brown);
+        }
+
+        .nav-cta {
+            background-color: var(--brown);
+            color: var(--white) !important;
+            padding: 8px 18px;
+            border-radius: 50px;
+        }
+
+        .nav-cta:hover {
+            background-color: var(--brown-dark) !important;
+        }
+
+        /* ===== HERO ===== */
+        #hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            padding: 80px 64px;
+            min-height: 90vh;
+            background: linear-gradient(135deg, #FDF3E7 60%, #fce8d5 100%);
+        }
+
+        .hero-container {
+            flex: 1;
+            max-width: 580px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: var(--pink);
+            color: var(--brown-dark);
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-headline {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 4.5vw, 3.2rem);
+            color: var(--text-dark);
+            line-height: 1.25;
+            margin-bottom: 20px;
+        }
+
+        .hero-highlight {
+            color: var(--brown);
+        }
+
+        .hero-sub {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .hero-support {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 36px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--brown);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--brown-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--brown);
+            border: 2px solid var(--brown);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--brown);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .hero-trust {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-img-placeholder {
+            width: 380px;
+            height: 380px;
+            background: linear-gradient(145deg, #fce8d5, #f9d5b0);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9rem;
+            box-shadow: 0 20px 60px rgba(139, 90, 43, 0.2);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-18px);
+            }
+        }
+
+        /* ===== MOBILE - HERO ===== */
+        @media (max-width: 768px) {
+            #hero {
+                flex-direction: column;
+                padding: 60px 24px;
+                text-align: center;
+                min-height: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-img-placeholder {
+                width: 260px;
+                height: 260px;
+                font-size: 6rem;
+            }
+        }
+
+        /* ===== SHARED SECTION STYLES ===== */
+        section {
+            padding: 80px 64px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 52px;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background-color: var(--pink);
+            color: var(--brown-dark);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 5px 14px;
+            border-radius: 50px;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .section-sub {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        /* ===== MENU GRID ===== */
+        #menu {
+            background-color: var(--cream);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .menu-card {
+            background-color: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 36px rgba(139, 90, 43, 0.18);
+        }
+
+        .menu-img-placeholder {
+            width: 100%;
+            height: 160px;
+            background: linear-gradient(145deg, #fce8d5, #f9d5b0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .menu-card-body {
+            padding: 20px;
+        }
+
+        .menu-card-title {
+            font-family: var(--font-heading);
+            font-size: 1.15rem;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .menu-card-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .menu-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .menu-price {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--brown);
+        }
+
+        .menu-price small {
+            font-weight: 400;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .btn-card {
+            background-color: var(--pink);
+            color: var(--brown-dark);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .btn-card:hover {
+            background-color: var(--brown);
+            color: var(--white);
+        }
+
+        .menu-card-special {
+            border: 2px dashed var(--pink);
+        }
+
+        /* ===== MOBILE - MENU ===== */
+        @media (max-width: 900px) {
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 560px) {
+            section {
+                padding: 60px 20px;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== HOW TO ORDER ===== */
+        #order {
+            background-color: #fef7f0;
+        }
+
+        .order-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 32px;
+            max-width: 1000px;
+            margin: 0 auto;
+            align-items: start;
+        }
+
+        .order-card {
+            background-color: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 40px 32px;
+            text-align: center;
+        }
+
+        .order-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .order-card-title {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .order-card-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: var(--white);
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: var(--transition);
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1ebe5d;
+            transform: translateY(-2px);
+        }
+
+        /* ===== FORM ===== */
+        .order-form {
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 12px 16px;
+            border: 1.5px solid #e8d5c0;
+            border-radius: 10px;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            background-color: var(--cream);
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--brown);
+        }
+
+        .form-submit {
+            width: 100%;
+            border: none;
+            margin-top: 4px;
+            font-size: 1rem;
+        }
+
+        .order-note {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            text-align: left;
+            line-height: 1.6;
+            border-left: 3px solid var(--pink);
+            padding-left: 12px;
+        }
+
+        /* ===== MOBILE - ORDER ===== */
+        @media (max-width: 768px) {
+            .order-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== ABOUT ===== */
+        #about {
+            background-color: var(--cream);
+        }
+
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 64px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .about-image {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-img-placeholder {
+            width: 340px;
+            height: 340px;
+            background: linear-gradient(145deg, #fce8d5, #f9d5b0);
+            border-radius: 40% 60% 60% 40% / 40% 40% 60% 60%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 7rem;
+            box-shadow: var(--shadow);
+            animation: morph 6s ease-in-out infinite;
+        }
+
+        @keyframes morph {
+
+            0%,
+            100% {
+                border-radius: 40% 60% 60% 40% / 40% 40% 60% 60%;
+            }
+
+            50% {
+                border-radius: 60% 40% 40% 60% / 60% 60% 40% 40%;
+            }
+        }
+
+        .about-img-badge {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--white);
+            color: var(--brown);
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 50px;
+            box-shadow: var(--shadow);
+        }
+
+        .about-content {
+            flex: 1.2;
+        }
+
+        .about-text {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            line-height: 1.8;
+        }
+
+        .about-baker {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background-color: var(--white);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin: 28px 0;
+        }
+
+        .baker-avatar {
+            font-size: 3rem;
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(145deg, #fce8d5, #f9d5b0);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .baker-name {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .baker-quote {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        .about-stats {
+            display: flex;
+            gap: 32px;
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--brown);
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* ===== MOBILE - ABOUT ===== */
+        @media (max-width: 768px) {
+            .about-container {
+                flex-direction: column;
+                gap: 40px;
+                text-align: center;
+            }
+
+            .about-img-placeholder {
+                width: 260px;
+                height: 260px;
+                font-size: 5rem;
+            }
+
+            .about-stats {
+                justify-content: center;
+            }
+
+            .about-baker {
+                text-align: left;
+            }
+        }
+
+        /* ===== BAKING DAYS ===== */
+        #baking-days {
+            background-color: #fef7f0;
+        }
+
+        .baking-container {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 48px;
+        }
+
+        .baking-days-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .day-badge {
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: var(--font-body);
+            background-color: var(--white);
+            color: var(--text-muted);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .day-badge.active {
+            background-color: var(--brown);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(139, 90, 43, 0.25);
+        }
+
+        .day-badge.active:hover {
+            background-color: var(--brown-dark);
+        }
+
+        .baking-rules {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            width: 100%;
+        }
+
+        .rule-card {
+            background-color: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            transition: var(--transition);
+        }
+
+        .rule-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(139, 90, 43, 0.15);
+        }
+
+        .rule-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .rule-text h4 {
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .rule-text p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .baking-cta {
+            text-align: center;
+            background: linear-gradient(135deg, var(--brown), var(--brown-dark));
+            border-radius: var(--radius);
+            padding: 40px;
+            width: 100%;
+            color: var(--white);
+        }
+
+        .baking-cta p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            opacity: 0.92;
+        }
+
+        .baking-cta .btn-primary {
+            background-color: var(--white);
+            color: var(--brown);
+        }
+
+        .baking-cta .btn-primary:hover {
+            background-color: var(--cream);
+            transform: translateY(-2px);
+        }
+
+        /* ===== MOBILE - BAKING DAYS ===== */
+        @media (max-width: 600px) {
+            .baking-rules {
+                grid-template-columns: 1fr;
+            }
+
+            .day-badge {
+                padding: 12px 24px;
+                font-size: 0.9rem;
+            }
+
+            .baking-cta {
+                padding: 28px 20px;
+            }
+        }
+
+        /* ===== CONTACT ===== */
+        #contact {
+            background-color: var(--cream);
+        }
+
+        .contact-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .contact-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .contact-card {
+            background-color: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 32px 24px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transition);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 36px rgba(139, 90, 43, 0.18);
+        }
+
+        .contact-card-icon {
+            font-size: 2.8rem;
+            width: 72px;
+            height: 72px;
+            background: linear-gradient(145deg, #fce8d5, #f9d5b0);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-card-title {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            color: var(--text-dark);
+        }
+
+        .contact-card-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .contact-card-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .btn-copy {
+            background-color: var(--cream);
+            color: var(--brown);
+            border: 1.5px solid var(--brown);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-family: var(--font-body);
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-copy:hover {
+            background-color: var(--brown);
+            color: var(--white);
+        }
+
+        .contact-tiktok-placeholder {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .contact-location-tag {
+            background-color: var(--cream);
+            color: var(--brown);
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1.5px solid var(--pink);
+        }
+
+        .contact-trust {
+            background-color: var(--white);
+            border-radius: var(--radius);
+            padding: 20px 28px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--pink);
+        }
+
+        .contact-trust p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* ===== MOBILE - CONTACT ===== */
+        @media (max-width: 768px) {
+            .contact-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .contact-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<script>
+    // ===== ORDER FORM =====
+    function submitOrder() {
+        var name = document.getElementById('fname').value.trim();
+        var phone = document.getElementById('fphone').value.trim();
+        var type = document.getElementById('ftype').value;
+        var quantity = document.getElementById('fquantity').value;
+        var day = document.getElementById('fday').value;
+        var delivery = document.getElementById('fdelivery').value;
+
+        if (!name || !phone || !type || !quantity || !day || !delivery) {
+            alert('Please fill in all fields before sending your order!');
+            return;
+        }
+
+        var message = "Hi! I'd like to place an order"
+            + "%0A%0AName: " + encodeURIComponent(name)
+            + "%0APhone: " + encodeURIComponent(phone)
+            + "%0AFlavor: " + encodeURIComponent(type)
+            + "%0AQuantity: " + encodeURIComponent(quantity)
+            + "%0APickup Day: " + encodeURIComponent(day)
+            + "%0AOption: " + encodeURIComponent(delivery);
+
+        window.open("https://wa.me/233595181037?text=" + message, "_blank");
+    }
+
+    // ===== COPY NUMBER =====
+    function copyNumber() {
+        navigator.clipboard.writeText('+233595181037').then(function () {
+            alert('Phone number copied! 📋');
+        });
+    }
+
+    // ===== BACK TO TOP =====
+    function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ===== SHOW/HIDE BACK TO TOP =====
+    window.addEventListener('scroll', function () {
+        var btn = document.getElementById('backToTop');
+        if (window.scrollY > 400) {
+            btn.classList.add('visible');
+        } else {
+            btn.classList.remove('visible');
+        }
+    });
+
+    // ===== SCROLL ANIMATIONS =====
+    var fadeElements = document.querySelectorAll('.menu-card, .rule-card, .contact-card, .order-card, .about-container');
+
+    fadeElements.forEach(function (el) {
+        el.classList.add('fade-in');
+    });
+
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.15 });
+
+    fadeElements.forEach(function (el) {
+        observer.observe(el);
+    });
+</script>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <a href="#" class="nav-logo">Himma's Bakery 🍩</a>
+        <ul class="nav-links">
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#order">Order</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="https://wa.me/233595181037?text=Hi%2C%20I'd%20like%20to%20place%20an%20order%20for%20doughnuts%20%F0%9F%8D%A9"
+                    target="_blank" class="nav-cta">Order Now</a></li>
+        </ul>
+    </nav>
+    <!-- HERO SECTION -->
+    <section id="hero">
+        <div class="hero-container">
+
+            <div class="hero-badge">🍩 Fresh From The Oven</div>
+
+            <h1 class="hero-headline">
+                Freshly Made Doughnuts,<br />
+                <span class="hero-highlight">Baked With Love</span>
+            </h1>
+
+            <p class="hero-sub">
+                Available Tuesday through Saturday — or pre-order for your special event.
+            </p>
+
+            <p class="hero-support">
+                Soft, fluffy, and made fresh on baking day. No preservatives. Just real ingredients.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="https://wa.me/233595181037?text=Hi%2C%20I'd%20like%20to%20place%20an%20order%20for%20doughnuts%20%F0%9F%8D%A9"
+                    target="_blank" class="btn btn-primary">📦 Order via WhatsApp</a>
+                <a href="#menu" class="btn btn-outline">📋 See Menu</a>
+            </div>
+
+            <p class="hero-trust">⏰ Orders close 24 hours before baking day</p>
+
+        </div>
+
+        <div class="hero-image">
+            <div class="hero-img-placeholder">🍩</div>
+        </div>
+
+    </section>
+    <!-- MENU SECTION -->
+    <section id="menu">
+
+        <div class="section-header">
+            <span class="section-badge">🍩 What We Offer</span>
+            <h2 class="section-title">Today's Treats</h2>
+            <p class="section-sub">All doughnuts are freshly made on baking day — 3 pieces for <strong>GH₵35</strong>
+            </p>
+        </div>
+
+        <div class="menu-grid">
+
+            <!-- Card 1 -->
+            <div class="menu-card">
+                <div class="menu-img-placeholder">🍦</div>
+                <div class="menu-card-body">
+                    <h3 class="menu-card-title">Whipped Cream</h3>
+                    <p class="menu-card-desc">Light, airy dough crowned with soft whipped cream. A dreamy treat.</p>
+                    <div class="menu-card-footer">
+                        <span class="menu-price">GH₵35 <small>/ 3 pcs</small></span>
+                        <a href="https://wa.me/233595181037?text=Hi%2C%20I'd%20like%20to%20order%20Whipped%20Cream%20doughnuts%20%F0%9F%8D%A9"
+                            target="_blank" class="btn-card">Order This</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="menu-card">
+                <div class="menu-img-placeholder">🍫</div>
+                <div class="menu-card-body">
+                    <h3 class="menu-card-title">Chocolate</h3>
+                    <p class="menu-card-desc">Rich chocolate coating over a light, airy dough. Pure indulgence.</p>
+                    <div class="menu-card-footer">
+                        <span class="menu-price">GH₵35 <small>/ 3 pcs</small></span>
+                        <a href="https://wa.me/233595181037?text=Hi%2C%20I'd%20like%20to%20order%20Chocolate%20doughnuts%20%F0%9F%8D%A9"
+                            target="_blank" class="btn-card">Order This</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="menu-card">
+                <div class="menu-img-placeholder">✨</div>
+                <div class="menu-card-body">
+                    <h3 class="menu-card-title">Glazed</h3>
+                    <p class="menu-card-desc">Sweet, shiny glaze that melts in your mouth. A timeless classic.</p>
+                    <div class="menu-card-footer">
+                        <span class="menu-price">GH₵35 <small>/ 3 pcs</small></span>
+                        <a href="https://wa.me/233595181037?text=Hi%2C%20I'd%20like%20to%20order%20Glazed%20doughnuts%20%F0%9F%8D%A9"
+                            target="_blank" class="btn-card">Order This</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="menu-card">
+                <div class="menu-img-placeholder">🥛</div>
+                <div class="menu-card-body">
+                    <h3 class="menu-card-title">Condensed Milk</h3>
+                    <p class="menu-card-desc">Soft dough drizzled with sweet condensed milk. Comforting and rich.</p>
+                    <div class="menu-card-footer">
+                        <span class="menu-price">GH₵35 <small>/ 3 pcs</small></span>
+                        <a href="https://wa.me/233595181037?text=Hi%2C%20I'd%20like%20to%20order%20Condensed%20Milk%20doughnuts%20%F0%9F%8D%A9"
+                            target="_blank" class="btn-card">Order This</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="menu-card">
+                <div class="menu-img-placeholder">🍯</div>
+                <div class="menu-card-body">
+                    <h3 class="menu-card-title">Gold Caramel</h3>
+                    <p class="menu-card-desc">Warm golden caramel over fluffy dough. Sweet, buttery, unforgettable.</p>
+                    <div class="menu-card-footer">
+                        <span class="menu-price">GH₵35 <small>/ 3 pcs</small></span>
+                        <a href="https://wa.me/233595181037?text=Hi%2C%20I'd%20like%20to%20order%20Gold%20Caramel%20doughnuts%20%F0%9F%8D%A9"
+                            target="_blank" class="btn-card">Order This</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6 — Special Orders -->
+            <div class="menu-card menu-card-special">
+                <div class="menu-img-placeholder">🎉</div>
+                <div class="menu-card-body">
+                    <h3 class="menu-card-title">Special Orders</h3>
+                    <p class="menu-card-desc">Birthdays, events, gifts, or bulk orders. Custom flavors available on
+                        request.</p>
+                    <div class="menu-card-footer">
+                        <span class="menu-price">Price on request</span>
+                        <a href="https://wa.me/233595181037?text=Hi%2C%20I'd%20like%20to%20make%20a%20special%20order%20%F0%9F%8D%A9"
+                            target="_blank" class="btn-card">Let's Talk</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <!-- HOW TO ORDER SECTION -->
+    <section id="order">
+
+        <div class="section-header">
+            <span class="section-badge">📦 Simple & Fast</span>
+            <h2 class="section-title">Two Ways To Order</h2>
+            <p class="section-sub">Pick what's easiest for you — we'll handle the rest.</p>
+        </div>
+
+        <div class="order-grid">
+
+            <!-- Option 1 — WhatsApp -->
+            <div class="order-card order-whatsapp">
+                <div class="order-icon">💬</div>
+                <h3 class="order-card-title">Fastest — WhatsApp</h3>
+                <p class="order-card-desc">Tap the button below, type your order, and we'll confirm within 30 minutes to
+                    an hour.</p>
+                <a href="https://wa.me/233595181037?text=Hi%2C%20I'd%20like%20to%20place%20an%20order%20for%20doughnuts%20%F0%9F%8D%A9"
+                    target="_blank" class="btn btn-whatsapp">
+                    Order on WhatsApp 💬
+                </a>
+            </div>
+
+            <!-- Option 2 — Form -->
+            <div class="order-card order-form-card">
+                <div class="order-icon">📋</div>
+                <h3 class="order-card-title">Quick Order Form</h3>
+                <p class="order-card-desc">Prefer filling a form? We'll reach out via WhatsApp to confirm your order.
+                </p>
+
+                <div class="order-form">
+
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" id="fname" placeholder="e.g. Amina Issah" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="fphone" placeholder="e.g. 0551234567" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Doughnut Type</label>
+                        <select id="ftype">
+                            <option value="">-- Select a flavor --</option>
+                            <option value="Whipped Cream">🍦 Whipped Cream</option>
+                            <option value="Chocolate">🍫 Chocolate</option>
+                            <option value="Glazed">✨ Glazed</option>
+                            <option value="Condensed Milk">🥛 Condensed Milk</option>
+                            <option value="Gold Caramel">🍯 Gold Caramel</option>
+                            <option value="Special Order">🎉 Special Order</option>
+                        </select>
+                    </div>
+
+
+
+                </div>
+                <div class="form-group">
+                    <label>Quantity (packs of 3)</label>
+                    <select id="fquantity">
+                        <option value="">-- How many packs? --</option>
+                        <option value="1 pack (3 doughnuts)">1 pack — 3 doughnuts (GH₵35)</option>
+                        <option value="2 packs (6 doughnuts)">2 packs — 6 doughnuts (GH₵70)</option>
+                        <option value="3 packs (9 doughnuts)">3 packs — 9 doughnuts (GH₵105)</option>
+                        <option value="4 packs (12 doughnuts)">4 packs — 12 doughnuts (GH₵140)</option>
+                        <option value="5 packs (15 doughnuts)">5 packs — 15 doughnuts (GH₵175)</option>
+                        <option value="Bulk order (6+ packs)">🎉 Bulk — 6+ packs (price on request)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Preferred Pickup Day</label>
+                    <select id="fday">
+                        <option value="">-- Select a day --</option>
+                        <option value="Tuesday">Tuesday</option>
+                        <option value="Wednesday">Wednesday</option>
+                        <option value="Thursday">Thursday</option>
+                        <option value="Friday">Friday</option>
+                        <option value="Saturday">Saturday</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Delivery or Pickup?</label>
+                    <select id="fdelivery">
+                        <option value="">-- Select an option --</option>
+                        <option value="Pickup (Tamale-Gumani)">📦 Pickup — Tamale-Gumani</option>
+                        <option value="Delivery (Tamale & environs)">🚚 Delivery — Tamale & environs (fee applies)
+                        </option>
+                    </select>
+                </div>
+
+                <button class="btn btn-primary form-submit" onclick="submitOrder()">
+                    Send Order Request 🍩
+                </button>
+
+                <p class="order-note">
+                    💡 We'll reply via WhatsApp to confirm availability and total price. No payment needed until pickup.
+                </p>
+
+            </div>
+        </div>
+    </section>
+    <!-- ABOUT SECTION -->
+    <section id="about">
+
+        <div class="about-container">
+
+            <div class="about-image">
+                <div class="about-img-placeholder">👩🏽‍🍳</div>
+                <div class="about-img-badge">🍩 Baked with love</div>
+            </div>
+
+            <div class="about-content">
+
+                <span class="section-badge">👩🏽‍🍳 Our Story</span>
+
+                <h2 class="section-title" style="text-align:left; margin-top: 12px;">
+                    Made With Passion,<br />Served Fresh 🍩
+                </h2>
+
+                <p class="about-text">
+                    We're a small home bakery that believes a good doughnut can turn any day around. Every batch is made
+                    from scratch on baking days — no shortcuts, no preservatives, just real butter, fresh eggs, and a
+                    lot of love.
+                </p>
+
+                <p class="about-text">
+                    We bake in small batches to keep everything fresh. When you order from us, you're supporting a local
+                    baker who puts care into every single doughnut.
+                </p>
+
+                <div class="about-baker">
+                    <div class="baker-avatar">👩🏽</div>
+                    <div class="baker-info">
+                        <h4 class="baker-name">Rahima</h4>
+                        <p class="baker-quote">"I started baking because I love seeing people smile over something
+                            sweet."</p>
+                    </div>
+                </div>
+
+                <div class="about-stats">
+                    <div class="stat">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Fresh Ingredients</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">0</span>
+                        <span class="stat-label">Preservatives</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">5⭐</span>
+                        <span class="stat-label">Happy Customers</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- BAKING DAYS SECTION -->
+    <section id="baking-days">
+
+        <div class="section-header">
+            <span class="section-badge">🗓️ Plan Ahead</span>
+            <h2 class="section-title">When We Bake</h2>
+            <p class="section-sub">Fresh doughnuts are available on these days — order ahead to secure yours.</p>
+        </div>
+
+        <div class="baking-container">
+
+            <!-- Days Grid -->
+            <div class="baking-days-grid">
+                <div class="day-badge active">Tuesday</div>
+                <div class="day-badge active">Wednesday</div>
+                <div class="day-badge active">Thursday</div>
+                <div class="day-badge active">Friday</div>
+                <div class="day-badge active">Saturday</div>
+            </div>
+
+            <!-- Rules Cards -->
+            <div class="baking-rules">
+
+                <div class="rule-card">
+                    <span class="rule-icon">⏰</span>
+                    <div class="rule-text">
+                        <h4>Order Deadline</h4>
+                        <p>Orders close 24 hours before baking day. Don't miss out!</p>
+                    </div>
+                </div>
+
+                <div class="rule-card">
+                    <span class="rule-icon">📦</span>
+                    <div class="rule-text">
+                        <h4>Pickup</h4>
+                        <p>Available on baking days between 9:00 AM – 7:00 PM at Tamale-Gumani.</p>
+                    </div>
+                </div>
+
+                <div class="rule-card">
+                    <span class="rule-icon">🚗</span>
+                    <div class="rule-text">
+                        <h4>Delivery</h4>
+                        <p>Delivery available within Tamale and its environs at a fee.</p>
+                    </div>
+                </div>
+
+                <div class="rule-card">
+                    <span class="rule-icon">🎉</span>
+                    <div class="rule-text">
+                        <h4>Special Orders</h4>
+                        <p>Planning an event? Special orders need 2–3 days notice. Just ask!</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- CTA -->
+            <div class="baking-cta">
+                <p>Ready to order? Don't wait — slots fill up fast on baking days! 🍩</p>
+                <a href="https://wa.me/233595181037?text=Hi%2C%20I'd%20like%20to%20place%20an%20order%20for%20doughnuts%20%F0%9F%8D%A9"
+                    target="_blank" class="btn btn-primary">
+                    Order Now on WhatsApp 💬
+                </a>
+            </div>
+
+        </div>
+    </section>
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+
+        <div class="section-header">
+            <span class="section-badge">📞 Get In Touch</span>
+            <h2 class="section-title">Let's Talk Doughnuts 🍩</h2>
+            <p class="section-sub">Have a question or ready to order? Reach us through any of these.</p>
+        </div>
+
+        <div class="contact-container">
+
+            <!-- Contact Cards -->
+            <div class="contact-cards">
+
+                <div class="contact-card">
+                    <div class="contact-card-icon">💬</div>
+                    <h4 class="contact-card-title">WhatsApp</h4>
+                    <p class="contact-card-desc">Tap to chat with us directly. We reply within 30–60 minutes.</p>
+                    <div class="contact-card-actions">
+                        <a href="https://wa.me/233595181037?text=Hi%2C%20I'd%20like%20to%20place%20an%20order%20for%20doughnuts%20%F0%9F%8D%A9"
+                            target="_blank" class="btn btn-whatsapp">
+                            Chat on WhatsApp
+                        </a>
+                        <button class="btn-copy" onclick="copyNumber()">📋 Copy Number</button>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-card-icon">📞</div>
+                    <h4 class="contact-card-title">Call Us</h4>
+                    <p class="contact-card-desc">Prefer to call? Ring us directly and we'll take your order over the
+                        phone.</p>
+                    <a href="tel:+233200506711" class="btn btn-outline">
+                        Call Now 📞
+                    </a>
+                    <p class="contact-tiktok-placeholder">+233 20 050 6711</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-card-icon">🎵</div>
+                    <h4 class="contact-card-title">TikTok</h4>
+                    <p class="contact-card-desc">Watch our baking videos and see the magic happen behind the scenes.</p>
+                    <a href="https://www.tiktok.com/@rahimah629" target="_blank" class="btn btn-outline">
+                        Follow on TikTok
+                    </a>
+                    Follow on TikTok
+                    </a>
+                    <p class="contact-tiktok-placeholder">Handle coming soon 🍩</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-card-icon">📍</div>
+                    <h4 class="contact-card-title">Location</h4>
+                    <p class="contact-card-desc">Pickup from Tamale-Gumani. Exact address shared after order
+                        confirmation.</p>
+                    <p class="contact-location-tag">📍 Tamale-Gumani, Ghana</p>
+                </div>
+
+            </div>
+
+            <!-- Trust Line -->
+            <div class="contact-trust">
+                <p>🏠 We bake from a licensed home kitchen. Pickup address is shared when you order.</p>
+            </div>
+
+        </div>
+    </section>
+    <!-- FOOTER -->
+    <footer id="footer">
+        <div class="footer-container">
+
+            <div class="footer-brand">
+                <h3 class="footer-logo">Himma's Bakery 🍩</h3>
+                <p class="footer-tagline">Where every bite tells a story of love.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="https://wa.me/233595181037?text=Hi%2C%20I'd%20like%20to%20place%20an%20order%20for%20doughnuts%20%F0%9F%8D%A9"
+                    target="_blank">WhatsApp Order</a>
+                <a href="https://www.tiktok.com/@rahimah629" target="_blank">TikTok</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <p class="footer-copy">
+                © 2026 Himma's Bakery — Baking days: Tuesday to Saturday 🍩
+            </p>
+
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/233595181037?text=Hi%2C%20I'd%20like%20to%20place%20an%20order%20for%20doughnuts%20%F0%9F%8D%A9"
+        target="_blank" class="float-whatsapp" title="Order on WhatsApp">
+        💬
+    </a>
+
+    <!-- BACK TO TOP BUTTON -->
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()" title="Back to top">
+        ↑
+    </button>
+</body>
+
+</html>
