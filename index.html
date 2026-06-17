@@ -7,6 +7,8 @@
     <meta name="description"
         content="Himma's Bakery — Freshly made doughnuts baked with love in Tamale. Order via WhatsApp." />
     <title>Himma's Bakery 🍩</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍩</text></svg>" />
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -929,6 +931,53 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        .open-indicator {
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 50px;
+            margin-left: 8px;
+        }
+
+        .open-today {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .closed-today {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .float-share {
+            position: fixed;
+            bottom: 160px;
+            right: 32px;
+            width: 44px;
+            height: 44px;
+            background-color: var(--brown);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            z-index: 999;
+            transition: var(--transition);
+        }
+
+        .float-share:hover {
+            background-color: var(--brown-dark);
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 600px) {
+            .float-share {
+                bottom: 144px;
+                right: 20px;
+            }
+        }
     </style>
 </head>
 <script>
@@ -997,6 +1046,34 @@
     fadeElements.forEach(function (el) {
         observer.observe(el);
     });
+    // ===== OPEN TODAY INDICATOR =====
+    function checkBakingDay() {
+        var today = new Date().getDay();
+        var indicator = document.getElementById('openIndicator');
+        // 2=Tuesday, 3=Wednesday, 4=Thursday, 5=Friday, 6=Saturday
+        if (today >= 2 && today <= 6) {
+            indicator.textContent = '🟢 Open Today';
+            indicator.classList.add('open-today');
+        } else {
+            indicator.textContent = '🔴 Closed Today';
+            indicator.classList.add('closed-today');
+        }
+    }
+    checkBakingDay();
+    // ===== SHARE WEBSITE =====
+    function shareWebsite() {
+        if (navigator.share) {
+            navigator.share({
+                title: "Himma's Bakery 🍩",
+                text: "Check out Himma's Bakery — freshly made doughnuts baked with love in Tamale!",
+                url: "https://ustarz-maltiti.github.io/himma-s-bakery"
+            });
+        } else {
+            navigator.clipboard.writeText("https://ustarz-maltiti.github.io/himma-s-bakery").then(function () {
+                alert("Link copied! Share it with friends 🍩");
+            });
+        }
+    }
 </script>
 
 <body>
@@ -1004,14 +1081,14 @@
     <!-- NAVBAR -->
     <nav>
         <a href="#" class="nav-logo">Himma's Bakery 🍩</a>
+        <span class="open-indicator" id="openIndicator"></span>
         <ul class="nav-links">
             <li><a href="#menu">Menu</a></li>
             <li><a href="#order">Order</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#contact">Contact</a></li>
-            <li><a href="https://wa.me/233595181037?text=Hi%2C%20I'd%20like%20to%20place%20an%20order%20for%20doughnuts%20%F0%9F%8D%A9"
-                    target="_blank" class="nav-cta">Order Now</a></li>
-        </ul>
+            <li><a href="#order" class="nav-cta">Order Now</a></li>
+
     </nav>
     <!-- HERO SECTION -->
     <section id="hero">
@@ -1164,9 +1241,7 @@
                 <p class="order-card-desc">Tap the button below, type your order, and we'll confirm within 30 minutes to
                     an hour.</p>
                 <a href="https://wa.me/233595181037?text=Hi%2C%20I'd%20like%20to%20place%20an%20order%20for%20doughnuts%20%F0%9F%8D%A9"
-                    target="_blank" class="btn btn-whatsapp">
-                    Order on WhatsApp 💬
-                </a>
+                    target="_blank" class="btn btn-whatsapp">Order on WhatsApp 💬</a>
             </div>
 
             <!-- Option 2 — Form -->
@@ -1285,21 +1360,6 @@
                         <h4 class="baker-name">Rahima</h4>
                         <p class="baker-quote">"I started baking because I love seeing people smile over something
                             sweet."</p>
-                    </div>
-                </div>
-
-                <div class="about-stats">
-                    <div class="stat">
-                        <span class="stat-number">100%</span>
-                        <span class="stat-label">Fresh Ingredients</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-number">0</span>
-                        <span class="stat-label">Preservatives</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-number">5⭐</span>
-                        <span class="stat-label">Happy Customers</span>
                     </div>
                 </div>
 
@@ -1468,6 +1528,11 @@
         target="_blank" class="float-whatsapp" title="Order on WhatsApp">
         💬
     </a>
+
+    <!-- SHARE BUTTON -->
+    <button class="float-share" onclick="shareWebsite()" title="Share this page">
+        🔗
+    </button>
 
     <!-- BACK TO TOP BUTTON -->
     <button class="back-to-top" id="backToTop" onclick="scrollToTop()" title="Back to top">
